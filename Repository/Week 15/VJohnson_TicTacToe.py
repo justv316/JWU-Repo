@@ -1,4 +1,4 @@
-# Basically what we want to do is have the player input a number from 1 to 9, and then check if that space is available, and then write the players symbol to that space.
+﻿# Basically what we want to do is have the player input a number from 1 to 9, and then check if that space is available, and then write the players symbol to that space.
 # After each turn, we display the board, and check for winning combination
 # Things that can end the game: Player types 'quit', turn is greater than 9, a winning combination is found. 
 
@@ -51,11 +51,28 @@ class GameBoard():
 
     def displayBoard(self):
         # iterate through the current rows and print the values
+        # Put the board in a nice little box
+        # I prefer to use box drawing characters
+        # https://en.wikipedia.org/wiki/Box-drawing_characters
+        # Resisting the urge to transpose my powershell program that builds boxes, we're just going to do this one manually.
+        # ┌───────────────────────┐
+        # |     ┏━━━┳━━━┳━━━┓     |
+        # |     ┃ 1 ┃ 2 ┃ 3 ┃     | 
+        # |     ┣━━━╋━━━╋━━━┫     |
+        # |     ┃ 4 ┃ 5 ┃ 6 ┃     | 
+        # |     ┣━━━╋━━━╋━━━┫     |
+        # |     ┃ 7 ┃ 8 ┃ 9 ┃     | 
+        # |     ┗━━━┻━━━┻━━━┛     |
+        # └───────────────────────┘
+        print("┌───────────────────────┐")
+        print("│     ┏━━━┳━━━┳━━━┓     │")
         for row in range(self.rows):
-            print(self.board[row][0],"|", self.board[row][1], "|",self.board[row][2])
+            print("│     ┃",self.board[row][0],"┃", self.board[row][1], "┃",self.board[row][2],"┃     │")
             if row != 2:
                 # Print a pretty divider between the first and second rows
-                print("--+---+--")
+                print("│     ┣━━━╋━━━╋━━━┫     │")
+        print("│     ┗━━━┻━━━┻━━━┛     │")
+        print("└───────────────────────┘")
 
 class TheGame():
     def __init__(self,board: GameBoard):
@@ -197,6 +214,9 @@ class TheGame():
             # cell is a tuple containing 2 numbers, the x and y coordinate of the corresponding matrix
             # Youre working on this
             cell = self.board.mapped.get(self.playerTurnInput())
+            if cell is None:
+                print("You must select a value between 1 and 9")
+                continue
             # Check the board, if it's a digit then it has not been played yet
             if self.board.board[cell[0]][cell[1]].isdigit() is False:
                 # This space has been changed to a player symbol, and is inaccessible
@@ -207,8 +227,6 @@ class TheGame():
                 self.board.board[cell[0]][cell[1]] = sym
                 return
 
-<<<<<<< Updated upstream
-=======
     def splashScreen(self):
         # Display a welcome message, the rules, and prompt to continue before starting the game
         print("┌───┬────────────────────────────────┬───┐")
@@ -236,7 +254,6 @@ class TheGame():
         input("           Press enter to close!          ")
         exit()
 
->>>>>>> Stashed changes
     def gameLoop(self):
         # The main game loop
         # Start on an odd turn (Player 1)
