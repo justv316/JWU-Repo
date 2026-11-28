@@ -10,11 +10,11 @@
 
 # we use regex for input matching because we want to utilize case-insensitive matching.
 import re
+import math
 
 class GameBoard():
     def __init__(self):
         self.createBoard()
-        self.mapBoard()
 
     def createBoard(self):
         self.rows, self.cols = 3, 3
@@ -34,20 +34,17 @@ class GameBoard():
                     self.board[row][col] = str(n)
                     n = n + 1
             
-    def mapBoard(self):
+    def mapBoard(self,value):
         # Players will call the numbered cell which correlates to a location in the matrix.
         # Will modify value in self.board[x][y]
-        self.mapped = {
-            "1" : (0,0),
-            "2" : (0,1),
-            "3" : (0,2),
-            "4" : (1,0),
-            "5" : (1,1),
-            "6" : (1,2),
-            "7" : (2,0),
-            "8" : (2,1),
-            "9" : (2,2),
-        }
+        # Feedback from Natalie: We can use math to perform this mapping
+        # Accessing 2d matrixes is a common problem
+        # The row of any particular numbered cell can be determined by taking the floor of 
+        # dividing the input by the number of rows
+        # row = math.floor(i / r)
+        # Column is determined with the modulo
+        # col = i % 3
+        return (math.floor((value-1) / 3),(value-1) % 3)
 
     def displayBoard(self):
         # iterate through the current rows and print the values
@@ -213,10 +210,7 @@ class TheGame():
             self.board.displayBoard()
             # cell is a tuple containing 2 numbers, the x and y coordinate of the corresponding matrix
             # Youre working on this
-            cell = self.board.mapped.get(self.playerTurnInput())
-            if cell is None:
-                print("You must select a value between 1 and 9")
-                continue
+            cell = self.board.mapBoard(int(self.playerTurnInput()))
             # Check the board, if it's a digit then it has not been played yet
             if self.board.board[cell[0]][cell[1]].isdigit() is False:
                 # This space has been changed to a player symbol, and is inaccessible
