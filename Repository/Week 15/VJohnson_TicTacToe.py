@@ -52,24 +52,16 @@ class GameBoard():
         # I prefer to use box drawing characters
         # https://en.wikipedia.org/wiki/Box-drawing_characters
         # Resisting the urge to transpose my powershell program that builds boxes, we're just going to do this one manually.
-        # ┌───────────────────────┐
-        # |     ┏━━━┳━━━┳━━━┓     |
-        # |     ┃ 1 ┃ 2 ┃ 3 ┃     | 
-        # |     ┣━━━╋━━━╋━━━┫     |
-        # |     ┃ 4 ┃ 5 ┃ 6 ┃     | 
-        # |     ┣━━━╋━━━╋━━━┫     |
-        # |     ┃ 7 ┃ 8 ┃ 9 ┃     | 
-        # |     ┗━━━┻━━━┻━━━┛     |
-        # └───────────────────────┘
-        print("┌───────────────────────┐")
-        print("│     ┏━━━┳━━━┳━━━┓     │")
+        print("├────────────────────────────────────────┤")
+        print("├────────────────────────────────────────┤")
+        print("│              ┏━━━┳━━━┳━━━┓             │")
         for row in range(self.rows):
-            print("│     ┃",self.board[row][0],"┃", self.board[row][1], "┃",self.board[row][2],"┃     │")
-            if row != 2:
+            print("│              ┃",self.board[row][0],"┃", self.board[row][1], "┃",self.board[row][2],"┃             │")
+            if row != (self.rows - 1):
                 # Print a pretty divider between the first and second rows
-                print("│     ┣━━━╋━━━╋━━━┫     │")
-        print("│     ┗━━━┻━━━┻━━━┛     │")
-        print("└───────────────────────┘")
+                print("│              ┣━━━╋━━━╋━━━┫             │")
+        print("│              ┗━━━┻━━━┻━━━┛             │")
+        print("├────────────────────────────────────────┤")
 
 class TheGame():
     def __init__(self,board: GameBoard):
@@ -142,36 +134,40 @@ class TheGame():
     def playerSelectionInput(self):
         # Input loop, checks if the input is valid and prevents the script from breaking on invalid inputs.
         while True:
-            print("│  Choose your symbol!  │")
-            sym = self.isaValid(str(input("│    X or O    │> ")))
+            print("├────────────────────────────────────────┤")
+            print("│                Player 1!               │")
+            print("│           Choose your symbol!          │")
+            print("│    You must select a numbered space    │")
+            print("├────────────────────────────────────────┤")
+            sym = self.isaValid(str(input("│                 X or O                 │> ")))
             if sym == "X" or sym == "O":
                 return sym
             elif sym == "Q":
                 self.closeGame()
             else:
-                print('| You must enter X or O |')
+                print('│          You must enter X or O         │')
 
     def playerTurnInput(self):
         # Input loop, checks if the input is valid and prevents the script from breaking on invalid inputs.
         while True:
-            move = self.isbValid(str(input("│    Select 1 through 9    │> ")))
+            move = self.isbValid(input("│           Select 1 through 9           │> "))
             if move  == "Q":
                 self.closeGame()
             elif move is None: 
-                print('| You must enter a value between 1 and 9 |')
+                print('│     You must enter between 1 and 9     │')
             else:
-                return move
+                return int(move)
 
     def playAgainInput(self):
         # Input loop, checks if the input is valid and prevents the script from breaking on invalid inputs.
         while True:
-            confirm = self.iscValid(str(input("│    Play again?    │> ")))
+            confirm = self.iscValid(str(input("│               Play again?              │> ")))
             if confirm == "Y":
                 return confirm
             elif confirm == "Q":
                 self.closeGame()
             else: 
-                print('| You must enter yes or no. |')
+                print('│        You must enter yes or no        │')
 
     def checkBoard(self):
         # Checks the combinations of coordinates to see if they're all the same symbol. 
@@ -210,11 +206,11 @@ class TheGame():
             self.board.displayBoard()
             # cell is a tuple containing 2 numbers, the x and y coordinate of the corresponding matrix
             # Youre working on this
-            cell = self.board.mapBoard(int(self.playerTurnInput()))
+            cell = self.board.mapBoard(self.playerTurnInput())
             # Check the board, if it's a digit then it has not been played yet
             if self.board.board[cell[0]][cell[1]].isdigit() is False:
                 # This space has been changed to a player symbol, and is inaccessible
-                print("You must select an empty space (Numbered)")
+                print("│    You must select a numbered space    │")
             else:
                 # change the referenced cell in the matrix to the players symbol
                 # We change the cell in the board with the active player symbol 
@@ -224,28 +220,32 @@ class TheGame():
     def splashScreen(self):
         # Display a welcome message, the rules, and prompt to continue before starting the game
         print("┌───┬────────────────────────────────┬───┐")
-        print("|   |      Welcome to Tic-Tac-Toe!   |   |")
-        print("|   |                                |   |")
-        print("|   |        By Vanessa Johnson      |   |")
-        print("|   |             CS1101             |   |")
-        print("|   |      The rules are simple:     |   |")
-        print("|   |       Players take turns       |   |")
-        print("|   |    choosing available spaces   |   |")
-        print("|   | until either a winner is found |   |")
-        print("|   | or all spaces have been filled |   |")
-        print("|   |                                |   |")
-        print("|   |  You may type quit at any time |   |")
-        print("|   |       to exit the program      |   |")
-        print("└───┴────────────────────────────────┴───┘")
-        input("           Press enter to begin!          ")
+        print("│   │      Welcome to Tic-Tac-Toe!   │   │")
+        print("│   │                                │   │")
+        print("│   │        By Vanessa Johnson      │   │")
+        print("│   │             CS1101             │   │")
+        print("│   │      The rules are simple:     │   │")
+        print("│   │       Players take turns       │   │")
+        print("│   │    choosing available spaces   │   │")
+        print("│   │ until either a winner is found │   │")
+        print("│   │ or all spaces have been filled │   │")
+        print("│   │ A winner is determined if all  │   │")
+        print("│   │   tiles in a row, column, or   │   │")
+        print("│   │  diagonal are the same symbol  │   │")
+        print("│   │                                │   │")
+        print("│   │  You may type quit at any time │   │")
+        print("│   │       to exit the program      │   │")
+        print("├───┴────────────────────────────────┴───┤")
+        input("│          Press enter to begin!         │>")
 
     def closeGame(self):
-        print("┌────────────────────────────────────────┐")
-        print("|                                        |")
-        print("|           Thanks for playing!          |")
-        print("|                                        |")
+        print("├────────────────────────────────────────┤")
+        print("│                                        │")
+        print("│           Thanks for playing!          │")
+        print("│                                        │")
+        print("├────────────────────────────────────────┤")
+        input("│          Press enter to close!         │>")
         print("└────────────────────────────────────────┘")
-        input("           Press enter to close!          ")
         exit()
 
     def gameLoop(self):
@@ -256,22 +256,22 @@ class TheGame():
         while turn <= 9:
             if turn % 2 == 0:
                 # Player 2 turn
-                print(f"│   Player 2 ({self.players["Player2"]}) turn   │")
+                print(f"│            Player 2 ({self.players["Player2"]}) turn           │")
                 sym = self.players["Player2"]
             else:
                 # Player 1 turn
-                print(f"│   Player 1 ({self.players["Player1"]}) turn   │")
+                print(f"│            Player 1 ({self.players["Player1"]}) turn           │")
                 sym = self.players["Player1"]
             self.playerMove(sym)
             # check the board for a winning configuration
             result = self.checkBoard()
             if result == "p1":
                 # Checkboard returned a winner
-                print(f"│   Winner is Player 1  │")
+                print(f"│           Winner is Player 1           │")
                 self.board.displayBoard()
                 break
             elif result == "p2":
-                print(f"│   Winner is Player 2  │")
+                print(f"│           Winner is Player 2           │")
                 self.board.displayBoard()
                 break
             else:
@@ -280,7 +280,7 @@ class TheGame():
         else:
             # 9 turns have commenced without a winner, the game is a draw
             self.board.displayBoard()
-            print("│    No winner found!   │")
+            print("│            No winner found!            │")
         if self.playAgainInput() == "Y":
             self.restartGame()
 
