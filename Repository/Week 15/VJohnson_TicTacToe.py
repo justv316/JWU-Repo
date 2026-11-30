@@ -38,7 +38,6 @@ class GameBoard():
         # Players will call the numbered cell which correlates to a location in the matrix.
         # Will modify value in self.board[x][y]
         # Feedback from Natalie: We can use math to perform this mapping
-        # Accessing 2d matrixes is a common problem
         # The row of any particular numbered cell can be determined by taking the floor of 
         # dividing the input by the number of rows
         # row = math.floor(i / r)
@@ -137,7 +136,6 @@ class TheGame():
             print("├────────────────────────────────────────┤")
             print("│                Player 1!               │")
             print("│           Choose your symbol!          │")
-            print("│    You must select a numbered space    │")
             print("├────────────────────────────────────────┤")
             sym = self.isaValid(str(input("│                 X or O                 │> ")))
             if sym == "X" or sym == "O":
@@ -205,7 +203,8 @@ class TheGame():
             # Print the current board at the start of the turn
             self.board.displayBoard()
             # cell is a tuple containing 2 numbers, the x and y coordinate of the corresponding matrix
-            # Youre working on this
+            # playerTurnInput sanitizes input and returns 1-9, as an int, to mapBoard
+            # mapBoard returns the row and col as a tuple.
             cell = self.board.mapBoard(self.playerTurnInput())
             # Check the board, if it's a digit then it has not been played yet
             if self.board.board[cell[0]][cell[1]].isdigit() is False:
@@ -215,7 +214,7 @@ class TheGame():
                 # change the referenced cell in the matrix to the players symbol
                 # We change the cell in the board with the active player symbol 
                 self.board.board[cell[0]][cell[1]] = sym
-                return
+                break
 
     def splashScreen(self):
         # Display a welcome message, the rules, and prompt to continue before starting the game
