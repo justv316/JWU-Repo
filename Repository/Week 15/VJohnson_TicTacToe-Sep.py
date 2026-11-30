@@ -25,17 +25,10 @@ class TheGame():
         # iterates through each column and creates rows as independent objects
         # cells can be referenced by indexing board
         # example board[0][0] represents the cell in the top left, board[2][2] represents the cell in the bottom right.
-        # This is list comprehension [expression for item in iterable] for item in iterable 
-        self.board = [[0 for _ in range(cols)] for _ in range(rows)]
-        # Number each cell 1 through 9
-        n = 1
-        for row in range(rows):
-            for col in range(cols):
-                # We will manually convert this to a string when needed.
-                # Mentor feedback: Typically it is better to store numbers as numbers
-                # List Comprehension does not work under a while loop. itertools offers a solution, but this is fine.
-                self.board[row][col] = n
-                n = n + 1
+        # This is list comprehension [expression for item in iterable] for item in iterable
+        # The number that gets placed into the cell is the current row being iterated times the total number of cols plus the current column being iterated plus 1
+        # 1*3+1+1 = 5?
+        self.board = [[(row * cols + col + 1) for col in range(cols)] for row in range(rows)]
 
     def _createPlayers(self) -> None:
         # Create Player 1 and Player 2
@@ -292,6 +285,8 @@ def gameLoop() -> bool:
         print("│            No winner found!            │")
     # the game is over, ask to play again
     if playAgainInput() == 1:
+        # if this function returns true, the while loop will 'continue' to its next iteration, which starts the gameloop again. 
+        # if false it stops executing the loop and moves to closeGame()
         return True
     else: 
         return False
@@ -301,7 +296,6 @@ def main() -> None:
     splashScreen()
     while gameLoop() is True:
         continue
-    else:
-        closeGame()
+    closeGame()
 
 main()
