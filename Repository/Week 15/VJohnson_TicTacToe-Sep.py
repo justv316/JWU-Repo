@@ -4,13 +4,6 @@
 
 # File Encoding: This file is intentionally saved as UTF-8 with BOM due to the use of unicode characters
 
-# BUGS
-# Turn incorrectly increments when player attempts to select a tile thats been filled - probably fixed
-# playagain does not do anything - resolved
-
-# we use regex for input matching because we want to utilize case-insensitive matching.
-# Mentor feedback: using regex actually isn't the best here, since we can use the  less memory intensive .lower() string method. 
-# import re
 # we use math.floor to determine the row of the matrix.
 import math
 
@@ -22,12 +15,23 @@ class TheGame():
     def _createBoard(self, rows: int, cols: int) -> None:
         # We need to know the number of rows for printing the board.
         self.rows = rows
-        # iterates through each column and creates rows as independent objects
-        # cells can be referenced by indexing board
-        # example board[0][0] represents the cell in the top left, board[2][2] represents the cell in the bottom right.
         # This is list comprehension [expression for item in iterable] for item in iterable
-        # The number that gets placed into the cell is the current row being iterated times the total number of cols plus the current column being iterated plus 1
-        # 1*3+1+1 = 5?
+        # There is an outer loop running on the row counter, for each, an inner loop runs on the col counter. 
+        # The number that gets placed into the cell is the current row being iterated times the total number of cols plus the current column being iterated plus 1 (this begins at 0)
+        # We're using nested comprehensions.
+        # https://docs.python.org/3/tutorial/datastructures.html#tut-listcomps
+        # cols = [0, 1, 2]
+        # rows = [0, 1, 2]
+        # row = 0 (First Iteration of the outer loop)
+            # Inner loop runs
+            # col = 0, 1, 2
+            # values: 0*3+0+1 = 1, 0*3+1+1 = 2, 0*3+2+1 = 3
+        # row = 1
+            # col = 0, 1, 2
+            # values: 1*3+0+1 = 4, 1*3+1+1 = 5, 1*3+0+1 = 6
+        # row = 3
+            # col = 0, 1, 2
+            # values: 2*3+0+1 = 7, 2*3+1+1 = 8, 2*3+0+1 = 9
         self.board = [[(row * cols + col + 1) for col in range(cols)] for row in range(rows)]
 
     def _createPlayers(self) -> None:
@@ -47,16 +51,9 @@ class TheGame():
 
     # Mentor feedback: Strictly type inputs and outputs
     def mapBoard(self,value: int) -> tuple:
+        # Returns the [X,Y] of the input number
         return (math.floor((value-1) / 3),(value-1) % 3)
-        # Players will call the numbered cell which correlates to a location in the matrix.
         # Will modify value in self.board[x][y]
-        # Mentor feedback: We can use math to derive the specified cell from the given integer
-        # The row of any particular numbered cell can be determined by taking the floor of
-        # The grid can be represented as such
-        # 0 1 2
-        # 3 4 5
-        # 6 7 8
-        # Players interact with a friendlier version starting at 1
     
     def setCell(self,cell: tuple,sym: str) -> None:
         # Method to set cell internally
@@ -64,7 +61,7 @@ class TheGame():
 
     def checkCell(self,cell: tuple) -> bool:
         # isint attempts to convert the contents of the cell to an integer, if it can be, it is a number (Empty Cell) and not a player symbol (Occupied cell). 
-        # isint returns None when it cannot be converted, as in, its a string
+        # isint returns False when it cannot be converted, as in, its a string
         if isInt(self.board[cell[0]][cell[1]]) is False:
             return False
         else:
@@ -72,17 +69,14 @@ class TheGame():
 
     def displayBoard(self) -> None:
         # iterate through the current rows and print the values
-        # Put the board in a nice little box
-        # I prefer to use box drawing characters
         # https://en.wikipedia.org/wiki/Box-drawing_characters
-        # Resisting the urge to transpose my powershell program that builds boxes, we're just going to do this one manually.
         print("├────────────────────────────────────────┤")
         print("├────────────────────────────────────────┤")
         print("│              ┏━━━┳━━━┳━━━┓             │")
         for row in range(self.rows):
             print("│              ┃",self.board[row][0],"┃", self.board[row][1], "┃",self.board[row][2],"┃             │")
             if row != (self.rows - 1):
-                # Print a pretty divider between the first and second rows
+                # Print a divider between the first and 2nd
                 print("│              ┣━━━╋━━━╋━━━┫             │")
         print("│              ┗━━━┻━━━┻━━━┛             │")
         print("├────────────────────────────────────────┤")
