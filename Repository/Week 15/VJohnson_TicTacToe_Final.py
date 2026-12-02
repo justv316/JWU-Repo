@@ -13,9 +13,8 @@ class TheGame():
         self._createPlayers()
     
     def _createBoard(self, rows: int, cols: int) -> None:
-        # We need to know the number of rows for printing the board.
+        # We need to know the number of rows for printing the board but not cols, so we're not storing it as a variable.
         self.rows = rows
-        # This is list comprehension [expression for item in iterable] for item in iterable
         # There is an outer loop running on the row counter, for each, an inner loop runs on the col counter. 
         # The number that gets placed into the cell is the current row being iterated times the total number of cols plus the current column being iterated plus 1 (this begins at 0)
         # We're using nested comprehensions.
